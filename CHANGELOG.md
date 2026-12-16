@@ -6,6 +6,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The `{{markdown}}` placeholder converts with htmd 0.8. Built on zbus 6.6.
+
 ## [1.2.9] - 2026-11-28
 
 ### Changed
