@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   release:
-    uses: entro314-labs/linux-release-kit/.github/workflows/release.yml@0dc0fd66e39220d2ff6f4b9a7452de50dc3c685e # main, 2026-09-29
+    uses: entro314-labs/linux-release-kit/.github/workflows/release.yml@0bd0572b3fb6810ca4a0972d8e0857faab7f3928 # main, 2026-12-22
     permissions:
       contents: write
       id-token: write        # build-provenance attestation (Sigstore)
@@ -70,17 +70,15 @@ jobs:
   # shared across all entro314-labs apps.
   arch-repo:
     needs: release
-    uses: entro314-labs/linux-release-kit/.github/workflows/arch-repo.yml@0dc0fd66e39220d2ff6f4b9a7452de50dc3c685e # main, 2026-09-29
+    uses: entro314-labs/linux-release-kit/.github/workflows/arch-repo.yml@0bd0572b3fb6810ca4a0972d8e0857faab7f3928 # main, 2026-12-22
     with:
       tag: ${{ inputs.tag || '' }}
       product_name: 'grabit'
       repo_name: 'magnetar'
-      pages_repo: 'Magnetar-OS/arch-repo'
-      # No superseded version stays in [magnetar]: with one kept for every
-      # package on both architectures the site passed the 950 MiB the kit
-      # allows under GitHub Pages' 1 GB limit (2026-11-21). An older version
-      # stays downloadable from its GitHub release.
-      keep: '0'
+      r2_bucket: 'magnetar-pacman'
+      # The version just superseded stays, so a machine whose database is a
+      # little old still finds the file it names.
+      keep: '1'
     # Passed explicitly, NOT `secrets: inherit`: the kit lives in the
     # entro314-labs organisation and this repository in Magnetar-OS, and
     # `inherit` does not carry secrets across organisations — ARCH_REPO_TOKEN
@@ -88,7 +86,9 @@ jobs:
     # skipped the push while still reporting success. Naming them is also the
     # only way to see, here, which secrets a release actually depends on.
     secrets:
-      ARCH_REPO_TOKEN: ${{ secrets.ARCH_REPO_TOKEN }}
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
       LINUX_GPG_PRIVATE_KEY: ${{ secrets.LINUX_GPG_PRIVATE_KEY }}
       LINUX_GPG_PASSPHRASE: ${{ secrets.LINUX_GPG_PASSPHRASE }}
