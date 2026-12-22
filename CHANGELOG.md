@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.10] - 2026-12-22
+
 ### Fixed
 
 - The number settings show their value between − and +, and a screen reader
@@ -239,7 +241,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   file as an SPDX identifier.
 - `docs/cosmic-conventions.md`, recording the patterns the COSMIC projects share.
 
-[Unreleased]: https://github.com/Magnetar-OS/grabit/compare/v1.2.9...HEAD
+[Unreleased]: https://github.com/Magnetar-OS/grabit/compare/v1.2.10...HEAD
+[1.2.10]: https://github.com/Magnetar-OS/grabit/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Magnetar-OS/grabit/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Magnetar-OS/grabit/compare/v1.2.7...v1.2.8
 [1.2.7]: https://github.com/Magnetar-OS/grabit/compare/v1.2.6...v1.2.7
