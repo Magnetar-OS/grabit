@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- 1.2.10 was tagged but its packages were never published. This release
+  carries its changes to the package repositories.
+
 ## [1.2.10] - 2026-12-22
 
 ### Fixed
