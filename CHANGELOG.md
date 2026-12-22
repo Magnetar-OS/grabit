@@ -14,6 +14,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Rebuilt against the current COSMIC libraries (libcosmic `b126d48`).
 - The `{{markdown}}` placeholder converts with htmd 0.8. Built on zbus 6.8.
 
 ## [1.2.9] - 2026-11-28
