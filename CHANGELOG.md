@@ -6,9 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The number settings show their value between − and +, and a screen reader
+  hears which setting each belongs to. Both were blank.
+  A long setting name wraps instead of pushing the + button out of view.
+
 ### Changed
 
-- The `{{markdown}}` placeholder converts with htmd 0.8. Built on zbus 6.6.
+- The `{{markdown}}` placeholder converts with htmd 0.8. Built on zbus 6.8.
 
 ## [1.2.9] - 2026-11-28
 

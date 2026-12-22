@@ -126,49 +126,61 @@ impl App {
         let popup = &self.config.popup;
         settings::section()
             .title(crate::fl!("settings-popup"))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-settle"),
-                widget::spin_button("", "", popup.settle_ms as u32, 20, 0, 2000, Message::SettleMs),
+                popup.settle_ms as u32,
+                20,
+                0,
+                2000,
+                Message::SettleMs,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-per-page"),
-                widget::spin_button("", "", popup.max_actions as u32, 1, 1, 24, Message::PerPage),
+                popup.max_actions as u32,
+                1,
+                1,
+                24,
+                Message::PerPage,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-icon-size"),
-                widget::spin_button("", "", popup.icon_size as u32, 2, 8, 64, Message::IconSize),
+                popup.icon_size as u32,
+                2,
+                8,
+                64,
+                Message::IconSize,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-offset-x"),
-                widget::spin_button("", "", popup.offset_x, 2, -64, 64, Message::OffsetX),
+                popup.offset_x,
+                2,
+                -64,
+                64,
+                Message::OffsetX,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-offset-y"),
-                widget::spin_button("", "", popup.offset_y, 2, -64, 64, Message::OffsetY),
+                popup.offset_y,
+                2,
+                -64,
+                64,
+                Message::OffsetY,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-dismiss"),
-                widget::spin_button(
-                    "",
-                    "",
-                    popup.dismiss_ms as u32,
-                    100,
-                    0,
-                    10_000,
-                    Message::DismissMs,
-                ),
+                popup.dismiss_ms as u32,
+                100,
+                0,
+                10_000,
+                Message::DismissMs,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-timeout"),
-                widget::spin_button(
-                    "",
-                    "",
-                    popup.timeout_ms as u32,
-                    500,
-                    0,
-                    60_000,
-                    Message::TimeoutMs,
-                ),
+                popup.timeout_ms as u32,
+                500,
+                0,
+                60_000,
+                Message::TimeoutMs,
             ))
             .add(settings::item(
                 crate::fl!("settings-animate"),
@@ -181,29 +193,21 @@ impl App {
         let selection = &self.config.selection;
         settings::section()
             .title(crate::fl!("settings-selection"))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-min-length"),
-                widget::spin_button(
-                    "",
-                    "",
-                    selection.min_length as u32,
-                    1,
-                    1,
-                    1000,
-                    Message::MinLength,
-                ),
+                selection.min_length as u32,
+                1,
+                1,
+                1000,
+                Message::MinLength,
             ))
-            .add(settings::item(
+            .add(stepper(
                 crate::fl!("settings-max-length"),
-                widget::spin_button(
-                    "",
-                    "",
-                    selection.max_length as u32,
-                    1000,
-                    100,
-                    1_000_000,
-                    Message::MaxLength,
-                ),
+                selection.max_length as u32,
+                1000,
+                100,
+                1_000_000,
+                Message::MaxLength,
             ))
             .add(settings::item(
                 crate::fl!("settings-ignore-whitespace"),
@@ -552,6 +556,32 @@ impl cosmic::Application for App {
         }
         Task::none()
     }
+}
+
+/// A row with a spin button. libcosmic shows the label it is given, not the
+/// value, so the value goes in as the label; `name` also names it to a screen
+/// reader.
+fn stepper<T>(
+    name: String,
+    value: T,
+    step: T,
+    min: T,
+    max: T,
+    on_change: impl Fn(T) -> Message + 'static,
+) -> Element<'static, Message>
+where
+    T: Copy
+        + std::fmt::Display
+        + PartialOrd
+        + std::ops::Add<Output = T>
+        + std::ops::Sub<Output = T>
+        + 'static,
+{
+    let spin =
+        widget::spin_button(value.to_string(), name.clone(), value, step, min, max, on_change);
+    // `settings::item` lets a long name push the buttons off the card; a name
+    // that fills the rest of the row wraps instead.
+    settings::item_row(vec![widget::text(name).width(Length::Fill).into(), spin.into()]).into()
 }
 
 /// Whether the daemon can learn the focused app in this session: from a
