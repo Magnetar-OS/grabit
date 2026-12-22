@@ -2073,7 +2073,7 @@ dependencies = [
 
 [[package]]
 name = "grabit"
-version = "1.2.10"
+version = "1.2.11"
 dependencies = [
  "anyhow",
  "async-channel",

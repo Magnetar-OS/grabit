@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.11] - 2026-12-22
+
 ### Fixed
 
 - 1.2.10 was tagged but its packages were never published. This release
@@ -246,7 +248,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   file as an SPDX identifier.
 - `docs/cosmic-conventions.md`, recording the patterns the COSMIC projects share.
 
-[Unreleased]: https://github.com/Magnetar-OS/grabit/compare/v1.2.10...HEAD
+[Unreleased]: https://github.com/Magnetar-OS/grabit/compare/v1.2.11...HEAD
+[1.2.11]: https://github.com/Magnetar-OS/grabit/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Magnetar-OS/grabit/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Magnetar-OS/grabit/compare/v1.2.8...v1.2.9
 [1.2.8]: https://github.com/Magnetar-OS/grabit/compare/v1.2.7...v1.2.8

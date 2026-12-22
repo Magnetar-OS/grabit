@@ -1,6 +1,6 @@
 [package]
 name = "grabit"
-version = "1.2.10"
+version = "1.2.11"
 edition = "2024"
 rust-version = "1.100.1"
 description = "Selection-triggered actions for Wayland desktops"
