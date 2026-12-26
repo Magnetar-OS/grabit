@@ -2,7 +2,7 @@
 name = "grabit"
 version = "1.2.11"
 edition = "2024"
-rust-version = "1.100.1"
+rust-version = "1.101.0"
 description = "Selection-triggered actions for Wayland desktops"
 repository = "https://github.com/Magnetar-OS/grabit"
 license = "GPL-3.0-only"
@@ -43,7 +43,7 @@ wayland-protocols = { version = "0.32.13", features = ["client", "staging"] }
 wayland-protocols-misc = { version = "0.3.12", features = ["client"] }
 wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
 wl-clipboard-rs = "0.9.5"
-zbus = "6.8.0"
+zbus = "6.9.0"
 i18n-embed = { version = "0.16.0", features = ["fluent-system", "desktop-requester"] }
 i18n-embed-fl = "0.10.1"
 rust-embed = "8.14.0"
