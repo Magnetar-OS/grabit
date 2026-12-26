@@ -6,6 +6,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.2.12] - 2026-12-26
+
 ### Changed
 
 - Rebuilt against the current COSMIC libraries (libcosmic `ea55b48`).
@@ -254,7 +256,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   file as an SPDX identifier.
 - `docs/cosmic-conventions.md`, recording the patterns the COSMIC projects share.
 
-[Unreleased]: https://github.com/Magnetar-OS/grabit/compare/v1.2.11...HEAD
+[Unreleased]: https://github.com/Magnetar-OS/grabit/compare/v1.2.12...HEAD
+[1.2.12]: https://github.com/Magnetar-OS/grabit/compare/v1.2.11...v1.2.12
 [1.2.11]: https://github.com/Magnetar-OS/grabit/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Magnetar-OS/grabit/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Magnetar-OS/grabit/compare/v1.2.8...v1.2.9
